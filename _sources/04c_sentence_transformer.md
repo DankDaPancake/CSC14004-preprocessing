@@ -8,7 +8,7 @@ kernelspec:
   name: python3
 ---
 
-# Sentence Transformer cho đánh giá tiếng Việt
+# 2.3 Sentence Transformer (nâng cao)
 
 Phần nâng cao dùng [paraphrase-multilingual-MiniLM-L12-v2](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/e8f8c211226b894fcb81acc59f3b34ba3efd5f42) với thư viện `sentence-transformers` và backend PyTorch trên CPU. Mô hình pretrained nhận bình luận gốc và cắt đầu vào ở 128 token. Lớp pooling của checkpoint lấy trung bình các vector token theo attention mask. `encode` chuẩn hóa L2 vector câu 384 chiều. Nhánh TF-IDF dùng `clean_text` và tách token bằng NLTK.
 

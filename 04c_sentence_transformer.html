@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Sentence Transformer cho đánh giá tiếng Việt &#8212; Tiền xử lý dữ liệu — DATATHON 2026 và UIT-ViSFD</title>
+    <title>2.3 Sentence Transformer (nâng cao) &#8212; Tiền xử lý dữ liệu — DATATHON 2026 và UIT-ViSFD</title>
   
   
   
@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
   
@@ -64,8 +64,8 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="So sánh kết quả và giới hạn" href="05_report.html" />
-    <link rel="prev" title="Chuẩn hóa hình thái và biểu diễn văn bản" href="04b_text_representations.html" />
+    <link rel="next" title="3. Tổng hợp kết quả và giới hạn" href="05_report.html" />
+    <link rel="prev" title="2.2 Chuẩn hóa hình thái, biểu diễn và đánh giá" href="04b_text_representations.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -209,16 +209,23 @@
                 </a>
             </li>
         </ul>
-        <ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="03_time_series_preprocessing.html">Khảo sát doanh thu DATATHON 2026</a></li>
-<li class="toctree-l1"><a class="reference internal" href="03b_imputation_stationarity.html">Điền khuyết hồi cứu và kiểm định tính dừng</a></li>
-<li class="toctree-l1"><a class="reference internal" href="03c_decomposition_forecasting.html">Phân rã, dị thường và dự báo doanh thu</a></li>
-<li class="toctree-l1"><a class="reference internal" href="03d_granger_exploratory.html">Granger causality — khảo sát nâng cao</a></li>
-<li class="toctree-l1"><a class="reference internal" href="03e_historical_robustness.html">Đánh giá dự báo trên các giai đoạn lịch sử</a></li>
-<li class="toctree-l1"><a class="reference internal" href="04_text_preprocessing.html">Tiền xử lý văn bản tiếng Việt: UIT-ViSFD</a></li>
-<li class="toctree-l1"><a class="reference internal" href="04b_text_representations.html">Chuẩn hóa hình thái và biểu diễn văn bản</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Sentence Transformer cho đánh giá tiếng Việt</a></li>
-<li class="toctree-l1"><a class="reference internal" href="05_report.html">So sánh kết quả và giới hạn</a></li>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">1. Chuỗi thời gian · DATATHON 2026</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="03_time_series_preprocessing.html">1.1 Dữ liệu và khảo sát chuỗi thời gian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03b_imputation_stationarity.html">1.2 Điền khuyết và kiểm định tính dừng</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03c_decomposition_forecasting.html">1.3 Phân rã, phát hiện dị thường và dự báo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03e_historical_robustness.html">1.4 Kiểm tra độ ổn định qua các giai đoạn lịch sử</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03d_granger_exploratory.html">1.5 Phân tích Granger (nâng cao)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">2. Văn bản · UIT-ViSFD</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="04_text_preprocessing.html">2.1 Khảo sát và tiền xử lý văn bản</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04b_text_representations.html">2.2 Chuẩn hóa hình thái, biểu diễn và đánh giá</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">2.3 Sentence Transformer (nâng cao)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tổng hợp</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="05_report.html">3. Tổng hợp kết quả và giới hạn</a></li>
 </ul>
 
     </div>
@@ -352,7 +359,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Sentence Transformer cho đánh giá tiếng Việt</h1>
+    <h1>2.3 Sentence Transformer (nâng cao)</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -366,8 +373,8 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="sentence-transformer-cho-danh-gia-tieng-viet">
-<h1>Sentence Transformer cho đánh giá tiếng Việt<a class="headerlink" href="#sentence-transformer-cho-danh-gia-tieng-viet" title="Link to this heading">#</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="sentence-transformer-nang-cao">
+<h1>2.3 Sentence Transformer (nâng cao)<a class="headerlink" href="#sentence-transformer-nang-cao" title="Link to this heading">#</a></h1>
 <p>Phần nâng cao dùng <a class="reference external" href="https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/e8f8c211226b894fcb81acc59f3b34ba3efd5f42">paraphrase-multilingual-MiniLM-L12-v2</a> với thư viện <code class="docutils literal notranslate"><span class="pre">sentence-transformers</span></code> và backend PyTorch trên CPU. Mô hình pretrained nhận bình luận gốc và cắt đầu vào ở 128 token. Lớp pooling của checkpoint lấy trung bình các vector token theo attention mask. <code class="docutils literal notranslate"><span class="pre">encode</span></code> chuẩn hóa L2 vector câu 384 chiều. Nhánh TF-IDF dùng <code class="docutils literal notranslate"><span class="pre">clean_text</span></code> và tách token bằng NLTK.</p>
 <p>Hai biểu diễn dùng cùng 1.600 bình luận train và 600 bình luận dev lấy mẫu phân tầng với seed 42. Lấy mẫu để giữ chi phí build CPU ở mức phù hợp. Linear SVM dùng cùng tham số trên hai biểu diễn. K-Means học 5 cụm trên train của từng biểu diễn, sau đó gán cụm cho dev. Silhouette Euclid đo mức tách cụm của các cụm dự báo. Giá trị này không đo khả năng khôi phục nhãn sao.</p>
 <div class="cell docutils container">
@@ -436,7 +443,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Chuẩn bị mô hình (bao gồm tải nếu chưa có cache): 2.4 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Chuẩn bị mô hình (bao gồm tải nếu chưa có cache): 2.8 s
 </pre></div>
 </div>
 </div>
@@ -450,7 +457,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CPU mã hóa 1,600 bình luận train trong 14.3 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CPU mã hóa 1,600 bình luận train trong 15.8 s
 </pre></div>
 </div>
 </div>
@@ -464,7 +471,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CPU mã hóa 600 bình luận dev trong 6.1 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CPU mã hóa 600 bình luận dev trong 5.8 s
 </pre></div>
 </div>
 </div>
@@ -587,7 +594,7 @@
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Chuẩn hóa hình thái và biểu diễn văn bản</p>
+        <p class="prev-next-title">2.2 Chuẩn hóa hình thái, biểu diễn và đánh giá</p>
       </div>
     </a>
     <a class="right-next"
@@ -595,7 +602,7 @@
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">So sánh kết quả và giới hạn</p>
+        <p class="prev-next-title">3. Tổng hợp kết quả và giới hạn</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
