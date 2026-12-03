@@ -1,0 +1,17 @@
+# Dữ liệu được cung cấp hoặc tải về
+/datathon-2026-round-1/
+/datathon-2026-round-1.zip
+/data/
+.env
+.env.*
+.kaggle/
+kaggle.json
+access_token
+
+# Môi trường và kết quả sinh ra
+.venv/
+.verification-venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+book/_build/

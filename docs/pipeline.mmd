@@ -1,0 +1,45 @@
+flowchart TB
+  subgraph TS["Chuỗi thời gian"]
+    direction TB
+    T0["DATATHON 2026 · sales.csv<br/>Bản cục bộ hoặc Kaggle API → SHA-256"]
+    T1["Khảo sát · Revenue theo ngày<br/>ACF/PACF và thống kê trượt"]
+    T2["Tiền xử lý · MCAR, điền khuyết<br/>Tính dừng, STL và dị thường"]
+    T3["Đánh giá · Đặc trưng chỉ dùng quá khứ<br/>Random Forest dự báo t+1"]
+    T4["Kiểm tra bổ sung<br/>Granger và các fold lịch sử"]
+    T0 --> T1 --> T2 --> T3 --> T4
+  end
+
+  subgraph TX["Văn bản · UIT-ViSFD"]
+    direction TB
+    X0["Dữ liệu · Hugging Face tại revision cố định<br/>Bình luận và nhãn 1–5 sao"]
+    X1["Khảo sát · Độ dài, từ vựng<br/>Top 50 và word cloud theo lớp"]
+    X2["Tiền xử lý · Làm sạch, tokenizer, BPE<br/>Stopword và chuẩn hóa hình thái"]
+    X3["Biểu diễn · BoW, TF-IDF, Word2Vec<br/>Fit trên train, chọn theo macro-F1 dev"]
+    X4["Đánh giá · OOV và phân loại trên test<br/>Báo thêm tập con loại trùng train/dev"]
+    X5["Nâng cao · Sentence Transformer<br/>So với TF-IDF trên dev"]
+    X0 --> X1 --> X2 --> X3 --> X4
+    X2 --> X5
+  end
+
+  subgraph OUT["Tích hợp và bàn giao"]
+    direction TB
+    S["Báo cáo · So sánh kết quả và giới hạn"]
+    B["Jupyter Book · Build HTML cục bộ"]
+    P["Còn kiểm chứng · Build từ môi trường sạch<br/>Book tự tải sales.csv qua Kaggle"]
+    L["Rà import theo danh sách TA<br/>NLTK, NumPy, PyTorch CPU"]
+    R["Còn bổ sung · Họ tên và MSSV"]
+    G["Còn triển khai · Repo và GitHub Pages<br/>Kiểm tra URL công khai để nộp"]
+    B -.-> P
+    L --> B
+    B -.-> R
+    P -.-> G
+    R -.-> G
+  end
+
+  T4 --> S
+  X4 --> S
+  X5 --> S
+  S --> B
+
+  classDef pending stroke:#d97706,stroke-width:2px,stroke-dasharray:5 4;
+  class P,R,G pending;

@@ -1,0 +1,12 @@
+format: jb-book
+root: index
+chapters:
+  - file: 03_time_series_preprocessing
+  - file: 03b_imputation_stationarity
+  - file: 03c_decomposition_forecasting
+  - file: 03d_granger_exploratory
+  - file: 03e_historical_robustness
+  - file: 04_text_preprocessing
+  - file: 04b_text_representations
+  - file: 04c_sentence_transformer
+  - file: 05_report
