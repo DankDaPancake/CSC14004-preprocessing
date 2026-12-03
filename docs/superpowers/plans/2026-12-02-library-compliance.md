@@ -67,6 +67,9 @@
 
 **File:** README.md, book/_config.yml và cấu hình xuất bản theo repo cá nhân.
 
+- [x] Khởi tạo repo Git cục bộ, kiểm tra file đưa vào Git, tách mã nguồn ở nhánh main và HTML tĩnh ở nhánh gh-pages. Bản HTML có .nojekyll, đã kiểm tra liên kết và tài nguyên tương đối.
+- [ ] Gắn remote repo cá nhân và đồng bộ hai nhánh sau khi điền thông tin sinh viên. Nếu dùng nhánh tĩnh đã chuẩn bị, chọn Deploy from a branch → gh-pages → /(root) tại Settings → Pages.
+
 - [ ] Bổ sung họ tên, MSSV và URL repo khi có thông tin. Chuẩn bị một repo chứa mã và nguồn Book. Kiểm tra dữ liệu thô, token, cache và venv không nằm trong phần chuẩn bị commit.
 - [ ] Chuẩn bị triển khai HTML đã xác minh lên GitHub Pages. Nếu dùng GitHub Actions, xác định cách tải dữ liệu và quản lý bí mật. Nếu xuất bản theo nhánh dùng Jekyll, bảo đảm các tài nguyên có tiền tố gạch dưới được phục vụ đúng.
 - [ ] Sau khi được phép xuất bản, mở URL công khai và kiểm tra trang chủ, mục lục, công thức, ảnh và hai nhánh nội dung. Ghi URL nộp vào README.
