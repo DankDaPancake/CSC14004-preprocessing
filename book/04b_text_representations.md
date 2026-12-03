@@ -8,7 +8,7 @@ kernelspec:
   name: python3
 ---
 
-# Chuẩn hóa hình thái và biểu diễn văn bản
+# 2.2 Chuẩn hóa hình thái, biểu diễn và đánh giá
 
 Dùng điểm sao làm nhãn thứ bậc. Các phép so sánh dựa trên macro-F1 để mỗi mức sao có cùng trọng số. Trong đánh giá cuối, MAE cũng đo khoảng cách giữa mức sao dự báo và mức sao thật.
 

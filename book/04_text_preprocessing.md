@@ -8,7 +8,7 @@ kernelspec:
   name: python3
 ---
 
-# Tiền xử lý văn bản tiếng Việt: UIT-ViSFD
+# 2.1 Khảo sát và tiền xử lý văn bản
 
 ## Dữ liệu và bài toán
 

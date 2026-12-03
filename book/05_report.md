@@ -1,4 +1,4 @@
-# So sánh kết quả và giới hạn
+# 3. Tổng hợp kết quả và giới hạn
 
 Đồ án khảo sát tác động của tiền xử lý lên hai bài toán. DATATHON dự báo doanh thu ngày tiếp theo. UIT-ViSFD dự báo mức sao từ nội dung bình luận. Mỗi phần dùng thước đo phù hợp với đích dự báo và cách chia dữ liệu riêng.
 

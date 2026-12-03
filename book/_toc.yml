@@ -1,12 +1,18 @@
 format: jb-book
 root: index
-chapters:
-  - file: 03_time_series_preprocessing
-  - file: 03b_imputation_stationarity
-  - file: 03c_decomposition_forecasting
-  - file: 03d_granger_exploratory
-  - file: 03e_historical_robustness
-  - file: 04_text_preprocessing
-  - file: 04b_text_representations
-  - file: 04c_sentence_transformer
-  - file: 05_report
+parts:
+  - caption: 1. Chuỗi thời gian · DATATHON 2026
+    chapters:
+      - file: 03_time_series_preprocessing
+      - file: 03b_imputation_stationarity
+      - file: 03c_decomposition_forecasting
+      - file: 03e_historical_robustness
+      - file: 03d_granger_exploratory
+  - caption: 2. Văn bản · UIT-ViSFD
+    chapters:
+      - file: 04_text_preprocessing
+      - file: 04b_text_representations
+      - file: 04c_sentence_transformer
+  - caption: Tổng hợp
+    chapters:
+      - file: 05_report
