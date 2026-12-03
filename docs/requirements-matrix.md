@@ -2,13 +2,13 @@
 
 Nguồn gồm [đề chính thức](https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessing/) và [tài liệu mở rộng](https://docs.google.com/document/d/1kXr9a2SU-k6KZpadMyYXARtwwZBpyFEZUT_RGV3w5MU/edit?usp=sharing). Bảng dưới đây nối các mục yêu cầu với bằng chứng hiện có hoặc đầu ra cần kiểm chứng.
 
-Phần chuỗi thời gian có [bằng chứng T1–T9](review-timeseries.md). Các fold lịch sử 2018–2020 mang tính thăm dò và test 2022 đã được xem. Helper tải Kaggle đã được kiểm thử bằng tài khoản có quyền. Phần văn bản có các chương cho X1–X8 bên dưới. Book chưa xuất bản lên Pages.
+Phần chuỗi thời gian có [bằng chứng T1–T9](review-timeseries.md). Các fold lịch sử 2018–2020 mang tính thăm dò và test 2022 đã được xem. Helper tải Kaggle đã được kiểm thử bằng tài khoản có quyền. Phần văn bản có các chương cho X1–X8 bên dưới. Book đã xuất bản và kiểm tra công khai. [GitHub Pages](https://dankdapancake.github.io/CSC14004-preprocessing/)
 
 | ID | Yêu cầu và mức độ | Vị trí dự kiến | Bằng chứng nghiệm thu |
 |---|---|---|---|
 | G1 | Đề: chọn chuỗi thời gian và văn bản, toàn bộ dùng Python | README, book | Nêu phạm vi, môi trường và phiên bản |
 | G2 | Đề: một repo chứa code và nguồn Book, nộp một URL Pages | README, book | Build sạch từ đầu, Pages công khai, link ổn định |
-| G3 | Đề: tên, MSSV, dữ liệu, hướng dẫn cài/build, link nguồn | README | Người khác tái lập được; chưa có MSSV |
+| G3 | Đề: tên, MSSV, dữ liệu, hướng dẫn cài/build, link nguồn | README | README có họ tên, MSSV, nguồn và hướng dẫn build |
 | G4 | Đề: dữ liệu thô ngoài repo; notebook hoặc helper tải/chuẩn bị | [Kaggle](../src/data_access.py), [UIT-ViSFD](../src/text_preprocessing.py) | Tải và kiểm chứng checksum; gitignore loại dữ liệu thô |
 | G5 | Đề: từng kỹ thuật có lý thuyết, công thức nếu có, code, nhận xét; số liệu lưu biến và in ra | Các notebook trong Book và [báo cáo tổng hợp](../book/05_report.md) | Các ô và kết quả chạy được từ kernel sạch |
 | T1 | Đề: chuỗi ≥2 năm, ngày hoặc giờ | 03_time_series_preprocessing.ipynb | Dataset card, độ phủ, tần suất |

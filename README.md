@@ -2,6 +2,8 @@
 
 **Sinh viên:** Lý Huỳnh Minh Đăng · **MSSV:** 24127272
 
+[Jupyter Book công khai](https://dankdapancake.github.io/CSC14004-preprocessing/)
+
 Phần chuỗi thời gian khảo sát `Revenue` theo ngày của dữ liệu DATATHON 2026 mô phỏng một doanh nghiệp thương mại điện tử thời trang Việt Nam. Phần văn bản dùng [UIT-ViSFD](https://huggingface.co/datasets/visolex/ViSFD) để dự báo số sao từ nội dung đánh giá điện thoại.
 
 Nguồn: [DATATHON 2026](https://www.kaggle.com/competitions/datathon-2026-round-1), [đề bài](https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessing/). Dữ liệu đã giải nén trong `datathon-2026-round-1/`, không đưa dữ liệu thô vào Git. [Dataset card](docs/dataset-cards/datathon-2026-retail.md) có checksum và các điểm cần xác minh.
@@ -29,4 +31,4 @@ python -m venv .venv
 .\.venv\Scripts\jupyter-book build book --all
 ```
 
-Sau khi build, mở `book/_build/html/index.html`. Các chương UIT-ViSFD trình bày làm sạch, so sánh biểu diễn và đánh giá test hồi cứu. Word2Vec skip-gram được tự cài bằng NumPy. Chương nâng cao dùng Sentence Transformers với PyTorch CPU và tải checkpoint ghim revision vào cache Hugging Face khi cần. Manifest có index wheel PyTorch CPU. Book xác minh SHA-256 của CSV UIT-ViSFD và lưu cache ở `data/raw/ViSFD.csv`. WordNet được tải vào `data/nltk_data` nếu thiếu. Book hiện build cục bộ, chưa xuất bản lên GitHub Pages. [Protocol đánh giá](docs/evaluation-protocol.md)
+Sau khi build, mở `book/_build/html/index.html`. Các chương UIT-ViSFD trình bày làm sạch, so sánh biểu diễn và đánh giá test hồi cứu. Word2Vec skip-gram được tự cài bằng NumPy. Chương nâng cao dùng Sentence Transformers với PyTorch CPU và tải checkpoint ghim revision vào cache Hugging Face khi cần. Manifest có index wheel PyTorch CPU. Book xác minh SHA-256 của CSV UIT-ViSFD và lưu cache ở `data/raw/ViSFD.csv`. WordNet được tải vào `data/nltk_data` nếu thiếu. Bản HTML công khai được xuất bản từ nhánh `gh-pages`. [Protocol đánh giá](docs/evaluation-protocol.md)
