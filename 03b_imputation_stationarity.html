@@ -1,0 +1,986 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Điền khuyết hồi cứu và kiểm định tính dừng &#8212; Tiền xử lý dữ liệu — DATATHON 2026 và UIT-ViSFD</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '03b_imputation_stationarity';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Phân rã, dị thường và dự báo doanh thu" href="03c_decomposition_forecasting.html" />
+    <link rel="prev" title="Khảo sát doanh thu DATATHON 2026" href="03_time_series_preprocessing.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Tiền xử lý dữ liệu — DATATHON 2026 và UIT-ViSFD</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="index.html">
+                    Đồ án cá nhân về tiền xử lý dữ liệu
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="03_time_series_preprocessing.html">Khảo sát doanh thu DATATHON 2026</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Điền khuyết hồi cứu và kiểm định tính dừng</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03c_decomposition_forecasting.html">Phân rã, dị thường và dự báo doanh thu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03d_granger_exploratory.html">Granger causality — khảo sát nâng cao</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03e_historical_robustness.html">Đánh giá dự báo trên các giai đoạn lịch sử</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_text_preprocessing.html">Tiền xử lý văn bản tiếng Việt: UIT-ViSFD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04b_text_representations.html">Chuẩn hóa hình thái và biểu diễn văn bản</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04c_sentence_transformer.html">Sentence Transformer cho đánh giá tiếng Việt</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05_report.html">So sánh kết quả và giới hạn</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/03b_imputation_stationarity.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Điền khuyết hồi cứu và kiểm định tính dừng</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#thi-nghiem-dien-khuyet-mcar-5">Thí nghiệm điền khuyết MCAR 5%</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#co-so-cac-phuong-phap">Cơ sở các phương pháp</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ljungbox-tren-doan-che-lien-tiep">Ljung–Box trên đoạn che liên tiếp</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adf-kpss-va-phillipsperron">ADF, KPSS và Phillips–Perron</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cach-doc-ket-qua">Cách đọc kết quả</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#danh-gia-test-sau-khi-chon-theo-validation">Đánh giá test sau khi chọn theo validation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-on-dinh-tren-nhieu-mask-train-va-validation">Độ ổn định trên nhiều mask — train và validation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ljungbox-nhieu-doan-lien-tiep-tren-train">Ljung–Box: nhiều đoạn liên tiếp trên train</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phuong-phap-co-sai-so-nho-nhat-theo-tung-seed">Phương pháp có sai số nhỏ nhất theo từng seed</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="dien-khuyet-hoi-cuu-va-kiem-dinh-tinh-dung">
+<h1>Điền khuyết hồi cứu và kiểm định tính dừng<a class="headerlink" href="#dien-khuyet-hoi-cuu-va-kiem-dinh-tinh-dung" title="Link to this heading">#</a></h1>
+<p>Dữ liệu DATATHON 2026 là dữ liệu mô phỏng. Train và validation dùng để khảo sát; test 2022 đã được đánh giá và không còn là tập mù cho các lựa chọn tiếp theo. Đơn vị doanh thu chưa xác minh; metric giữ nguyên đơn vị dữ liệu.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">boxcox</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.tsa.stattools</span><span class="w"> </span><span class="kn">import</span> <span class="n">adfuller</span><span class="p">,</span> <span class="n">kpss</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.stats.diagnostic</span><span class="w"> </span><span class="kn">import</span> <span class="n">acorr_ljungbox</span>
+<span class="n">root</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">root</span> <span class="o">/</span> <span class="s2">"src"</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span> <span class="n">root</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">parent</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">resolve</span><span class="p">()))</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">src.data_loading</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_datathon_sales</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">src.data_access</span><span class="w"> </span><span class="kn">import</span> <span class="n">ensure_datathon_sales</span>
+<span class="n">ensure_datathon_sales</span><span class="p">(</span><span class="n">root</span> <span class="o">/</span> <span class="s2">"datathon-2026-round-1"</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">src.stationarity</span><span class="w"> </span><span class="kn">import</span> <span class="n">phillips_perron</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">src.imputation</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_mask</span><span class="p">,</span> <span class="n">impute_methods</span><span class="p">,</span> <span class="n">evaluate_imputations</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">load_datathon_sales</span><span class="p">(</span><span class="n">root</span> <span class="o">/</span> <span class="s2">"datathon-2026-round-1"</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"Date"</span><span class="p">)</span>
+<span class="n">train</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2012-07-04"</span><span class="p">:</span><span class="s2">"2020-12-31"</span><span class="p">,</span> <span class="s2">"Revenue"</span><span class="p">]</span><span class="o">.</span><span class="n">asfreq</span><span class="p">(</span><span class="s2">"D"</span><span class="p">)</span>
+<span class="n">validation</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2021-01-01"</span><span class="p">:</span><span class="s2">"2021-12-31"</span><span class="p">,</span> <span class="s2">"Revenue"</span><span class="p">]</span><span class="o">.</span><span class="n">asfreq</span><span class="p">(</span><span class="s2">"D"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">train</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3103</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">validation</span><span class="p">)</span> <span class="o">==</span> <span class="mi">365</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="thi-nghiem-dien-khuyet-mcar-5">
+<h2>Thí nghiệm điền khuyết MCAR 5%<a class="headerlink" href="#thi-nghiem-dien-khuyet-mcar-5" title="Link to this heading">#</a></h2>
+<p>Che 5% điểm quan sát bằng seed 42, cùng mask cho mọi phương pháp và chấm trên giao các điểm dự đoán hữu hạn. Nội suy có thể dùng tương lai <strong>trong cùng split</strong>, chỉ phù hợp phân tích hồi cứu; coverage cho biết phần điểm được điền.</p>
+<section id="co-so-cac-phuong-phap">
+<h3>Cơ sở các phương pháp<a class="headerlink" href="#co-so-cac-phuong-phap" title="Link to this heading">#</a></h3>
+<p>Forward fill gán giá trị quan sát gần nhất phía trước <span class="math notranslate nohighlight">\(\hat y_t=y_{t-k}\)</span>, với <span class="math notranslate nohighlight">\(k\)</span> nhỏ nhất sao cho <span class="math notranslate nohighlight">\(y_{t-k}\)</span> sẵn có. Nội suy tuyến tính giữa hai mốc <span class="math notranslate nohighlight">\((t_0,y_0)\)</span>, <span class="math notranslate nohighlight">\((t_1,y_1)\)</span> dùng <span class="math notranslate nohighlight">\(\hat y_t=y_0+(y_1-y_0)(t-t_0)/(t_1-t_0)\)</span>. Nội suy đa thức cục bộ bậc <span class="math notranslate nohighlight">\(d\in\{2,3\}\)</span> khớp <span class="math notranslate nohighlight">\(P_d(t)=\sum_{j=0}^d a_j(t-t_*)^j\)</span> qua đúng <span class="math notranslate nohighlight">\(d+1\)</span> quan sát và lấy <span class="math notranslate nohighlight">\(\hat y_{t_*}=a_0\)</span>. Chọn mốc gần nhất ở mỗi phía rồi bổ sung các mốc gần nhất còn lại theo chỉ số ngày. Cubic spline khớp đa thức bậc ba từng đoạn, với các đạo hàm bậc một và hai liên tục ở nút, dùng điều kiện biên not-a-knot. Các phương pháp có thể không điền được ở biên hoặc khi thiếu đủ mốc; không ngoại suy âm thầm.</p>
+<p>Với tập chấm chung <span class="math notranslate nohighlight">\(I\)</span>, <span class="math notranslate nohighlight">\(MAE=|I|^{-1}\sum_{i\in I}|y_i-\hat y_i|\)</span> và <span class="math notranslate nohighlight">\(RMSE=\sqrt{|I|^{-1}\sum_{i\in I}(y_i-\hat y_i)^2}\)</span>. Coverage là số điểm được phương pháp điền hữu hạn chia số điểm bị che; NA ban đầu không làm ground truth.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tables</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">split_name</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"train"</span><span class="p">,</span> <span class="n">train</span><span class="p">),</span> <span class="p">(</span><span class="s2">"validation"</span><span class="p">,</span> <span class="n">validation</span><span class="p">)]:</span>
+    <span class="n">mask</span> <span class="o">=</span> <span class="n">create_mask</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+    <span class="n">estimates</span> <span class="o">=</span> <span class="n">impute_methods</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">mask</span><span class="p">)</span>
+    <span class="n">tables</span><span class="p">[</span><span class="n">split_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">evaluate_imputations</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">mask</span><span class="p">,</span> <span class="n">estimates</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">split_name</span><span class="p">,</span> <span class="s2">"| mask:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">mask</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">tables</span><span class="p">[</span><span class="n">split_name</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> train | mask: 155
+              coverage  n_failed  n_common          mae         rmse
+method                                                              
+ffill              1.0         0       155  1161681.268  1875917.620
+linear             1.0         0       155   731977.080  1133708.560
+polynomial_2       1.0         0       155   855024.348  1350155.261
+polynomial_3       1.0         0       155   774560.869  1184258.200
+spline_3           1.0         0       155   783348.653  1193044.803
+
+ validation | mask: 18
+              coverage  n_failed  n_common         mae         rmse
+method                                                             
+ffill              1.0         0        18  779892.299  1178470.753
+linear             1.0         0        18  501822.176   767383.339
+polynomial_2       1.0         0        18  543998.481   691279.548
+polynomial_3       1.0         0        18  619260.366   822300.713
+spline_3           1.0         0        18  594138.564   743258.966
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="ljungbox-tren-doan-che-lien-tiep">
+<h2>Ljung–Box trên đoạn che liên tiếp<a class="headerlink" href="#ljungbox-tren-doan-che-lien-tiep" title="Link to this heading">#</a></h2>
+<p>Các điểm che MCAR rải rác không tạo thành chuỗi phần dư cách đều khi nén lại. Thí nghiệm bổ sung che 30 ngày liên tiếp trong train; kiểm định lag 5 trên sai số tại đoạn này, báo riêng với kết quả MCAR. Một đoạn đơn lẻ không chứng minh phần dư không tự tương quan trên mọi giai đoạn.</p>
+<p>Thống kê Ljung–Box có dạng <span class="math notranslate nohighlight">\(Q=n(n+2)\sum_{k=1}^{h}\frac{\hat\rho_k^2}{n-k}\)</span>, với <span class="math notranslate nohighlight">\(\hat\rho_k\)</span> là tự tương quan mẫu của phần dư tại lag <span class="math notranslate nohighlight">\(k\)</span>. Giá trị p nhỏ là bằng chứng chống lại giả thuyết không có tự tương quan đến lag được chọn, với điều kiện giả định của kiểm định phù hợp.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">block_mask</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">train</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+<span class="n">block_mask</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">1000</span><span class="p">:</span><span class="mi">1030</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">block_predictions</span> <span class="o">=</span> <span class="n">impute_methods</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">block_mask</span><span class="p">)</span>
+<span class="n">block_rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">pred</span> <span class="ow">in</span> <span class="n">block_predictions</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">errors</span> <span class="o">=</span> <span class="p">(</span><span class="n">pred</span><span class="p">[</span><span class="n">block_mask</span><span class="p">]</span> <span class="o">-</span> <span class="n">train</span><span class="p">[</span><span class="n">block_mask</span><span class="p">])</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">errors</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">errors</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">acorr_ljungbox</span><span class="p">(</span><span class="n">errors</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span> <span class="n">return_df</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">block_rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"method"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">errors</span><span class="p">),</span> <span class="s2">"lb_pvalue_lag5"</span><span class="p">:</span> <span class="n">result</span><span class="o">.</span><span class="n">lb_pvalue</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]})</span>
+<span class="n">block_results</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">block_rows</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"method"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Doan:"</span><span class="p">,</span> <span class="n">train</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">1000</span><span class="p">]</span><span class="o">.</span><span class="n">date</span><span class="p">(),</span> <span class="s2">"den"</span><span class="p">,</span> <span class="n">train</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">1029</span><span class="p">]</span><span class="o">.</span><span class="n">date</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">block_results</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Doan: 2015-03-31 den 2015-04-29
+               n  lb_pvalue_lag5
+method                          
+ffill         30    6.739105e-03
+linear        30    7.258893e-03
+polynomial_2  30    3.267270e-11
+polynomial_3  30    2.679200e-09
+spline_3      30    1.214897e-10
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="adf-kpss-va-phillipsperron">
+<h2>ADF, KPSS và Phillips–Perron<a class="headerlink" href="#adf-kpss-va-phillipsperron" title="Link to this heading">#</a></h2>
+<p>ADF và PP có giả thuyết gốc là chuỗi có nghiệm đơn vị; KPSS có giả thuyết gốc là chuỗi dừng quanh hằng số. Các biến đổi tính trên train; log và Box–Cox chỉ áp dụng cho giá trị dương. Sai phân làm mất một hoặc hai điểm đầu. Ngưỡng 0,05 chỉ là tham khảo và các phép kiểm định có thể cho kết luận khác nhau.</p>
+<p>Giá trị p in ra bằng 0 có thể do giới hạn độ chính xác số; không có nghĩa xác suất thực sự bằng 0.</p>
+<p>ADF xem xét hệ số <span class="math notranslate nohighlight">\(\gamma\)</span> trong <span class="math notranslate nohighlight">\(\Delta y_t=\alpha+\gamma y_{t-1}+\sum_i\phi_i\Delta y_{t-i}+\epsilon_t\)</span>; PP kiểm định nghiệm đơn vị với hiệu chỉnh tự tương quan/phương sai thay đổi. KPSS lấy giả thuyết gốc là dừng quanh hằng số. Biến đổi Box–Cox với <span class="math notranslate nohighlight">\(y&gt;0\)</span> là <span class="math notranslate nohighlight">\((y^\lambda-1)/\lambda\)</span> khi <span class="math notranslate nohighlight">\(\lambda\ne 0\)</span>, và <span class="math notranslate nohighlight">\(\log y\)</span> khi <span class="math notranslate nohighlight">\(\lambda=0\)</span>.</p>
+<p>Phillips–Perron Z-t được tự cài bằng NumPy và statsmodels. Với phần dư <span class="math notranslate nohighlight">\(u_t\)</span> từ hồi quy có hằng số <span class="math notranslate nohighlight">\(y_t=\alpha+\rho y_{t-1}+u_t\)</span>, ước lượng phương sai dài hạn Newey–West là <span class="math notranslate nohighlight">\(\hat\lambda^2=\hat\gamma_0+2\sum_{j=1}^L(1-j/(L+1))\hat\gamma_j\)</span>, với <span class="math notranslate nohighlight">\(\hat\gamma_j=n^{-1}\sum_{t=j+1}^n u_tu_{t-j}\)</span>. Chọn <span class="math notranslate nohighlight">\(L=\lceil12(T/100)^{1/4}\rceil\)</span>, giới hạn theo số quan sát hồi quy. Hiệu chỉnh thống kê t của <span class="math notranslate nohighlight">\(\rho-1\)</span> bằng phương sai dài hạn, rồi lấy p-value MacKinnon cho mô hình có hằng số.</p>
+<p>Với <span class="math notranslate nohighlight">\(s^2=\sum_tu_t^2/(n-2)\)</span>, <span class="math notranslate nohighlight">\(SE_\rho\)</span> là sai số chuẩn OLS và <span class="math notranslate nohighlight">\(t_\rho=(\hat\rho-1)/SE_\rho\)</span>, thống kê hiệu chỉnh là</p>
+<div class="math notranslate nohighlight">
+\[Z_t=\sqrt{\hat\gamma_0/\hat\lambda^2}\,t_\rho-\frac{(\hat\lambda^2-\hat\gamma_0)n\,SE_\rho}{2\hat\lambda s}.\]</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">assert</span> <span class="n">train</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">all</span><span class="p">()</span> <span class="ow">and</span> <span class="p">(</span><span class="n">train</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<span class="n">box_values</span><span class="p">,</span> <span class="n">box_lambda</span> <span class="o">=</span> <span class="n">boxcox</span><span class="p">(</span><span class="n">train</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">())</span>
+<span class="n">transforms</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"original"</span><span class="p">:</span> <span class="n">train</span><span class="p">,</span> <span class="s2">"difference_1"</span><span class="p">:</span> <span class="n">train</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span><span class="o">.</span><span class="n">dropna</span><span class="p">(),</span> <span class="s2">"difference_2"</span><span class="p">:</span> <span class="n">train</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span><span class="o">.</span><span class="n">dropna</span><span class="p">(),</span> <span class="s2">"log"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">train</span><span class="p">),</span> <span class="s2">"boxcox"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">box_values</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">train</span><span class="o">.</span><span class="n">index</span><span class="p">)}</span>
+<span class="n">stationarity</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">(</span><span class="n">record</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">captured</span><span class="p">:</span>
+    <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"always"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="n">transforms</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">adf</span> <span class="o">=</span> <span class="n">adfuller</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">maxlag</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">autolag</span><span class="o">=</span><span class="s2">"AIC"</span><span class="p">,</span> <span class="n">result_object</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">kp</span> <span class="o">=</span> <span class="n">kpss</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">regression</span><span class="o">=</span><span class="s2">"c"</span><span class="p">,</span> <span class="n">nlags</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span> <span class="n">result_object</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">pp_stat</span><span class="p">,</span> <span class="n">pp_p</span><span class="p">,</span> <span class="n">pp_lags</span> <span class="o">=</span> <span class="n">phillips_perron</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+        <span class="n">stationarity</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"series"</span><span class="p">:</span><span class="n">name</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">:</span><span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">),</span> <span class="s2">"adf_p"</span><span class="p">:</span><span class="n">adf</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"kpss_p"</span><span class="p">:</span><span class="n">kp</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"pp_z_t"</span><span class="p">:</span><span class="n">pp_stat</span><span class="p">,</span> <span class="s2">"pp_p"</span><span class="p">:</span><span class="n">pp_p</span><span class="p">,</span> <span class="s2">"pp_lags"</span><span class="p">:</span><span class="n">pp_lags</span><span class="p">})</span>
+<span class="n">stationarity</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">stationarity</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"series"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Box-Cox lambda:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">box_lambda</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stationarity</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+<span class="k">for</span> <span class="n">warning</span> <span class="ow">in</span> <span class="n">captured</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"Warning:"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">warning</span><span class="o">.</span><span class="n">message</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Box-Cox lambda: 0.09682
+                 n         adf_p  kpss_p      pp_z_t          pp_p  pp_lags
+series                                                                     
+original      3103  4.598369e-08    0.01  -16.351339  2.930426e-29       29
+difference_1  3102  0.000000e+00    0.10 -101.777026  0.000000e+00       29
+difference_2  3101  0.000000e+00    0.10 -341.563091  0.000000e+00       29
+log           3103  1.433177e-06    0.01  -18.053008  2.635925e-30       29
+boxcox        3103  9.144836e-07    0.01  -17.593836  3.951847e-30       29
+Warning: The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is smaller than the p-value returned.
+Warning: The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.
+Warning: The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.
+Warning: The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is smaller than the p-value returned.
+Warning: The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is smaller than the p-value returned.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="cach-doc-ket-qua">
+<h2>Cách đọc kết quả<a class="headerlink" href="#cach-doc-ket-qua" title="Link to this heading">#</a></h2>
+<p>Bảng điền khuyết so sánh trên cùng tập điểm hợp lệ; không kết luận phương pháp tốt trên missing tự nhiên hoặc dự báo chỉ từ thí nghiệm MCAR. KPSS có thể trả p-value ở biên bảng tra; đọc cảnh báo phía trên. Không dùng test để chọn phương pháp.</p>
+<p>Đọc phương pháp có MAE và RMSE thấp nhất trực tiếp từ bảng validation. Một mask riêng lẻ chưa đủ để đánh giá độ ổn định. Các đánh giá sau thay đổi nội suy mang tính hồi cứu vì test 2022 đã được xem. Trên train, ADF và PP bác bỏ nghiệm đơn vị của chuỗi gốc trong khi KPSS bác bỏ tính dừng quanh hằng số; các kết quả khác nhau cần được diễn giải cùng đồ thị. Với sai phân bậc 1, ADF/PP bác bỏ nghiệm đơn vị và KPSS không bác bỏ giả thuyết dừng ở mức 0,05, nhưng không chứng minh chắc chắn tính dừng. Các giá trị KPSS 0,01 và 0,10 có thể là giới hạn bảng tra theo cảnh báo.</p>
+</section>
+<section id="danh-gia-test-sau-khi-chon-theo-validation">
+<h2>Đánh giá test sau khi chọn theo validation<a class="headerlink" href="#danh-gia-test-sau-khi-chon-theo-validation" title="Link to this heading">#</a></h2>
+<p>Khóa lựa chọn theo MAE validation: lấy phương pháp có MAE thấp nhất, không điều chỉnh theo test. Tạo mask test riêng theo cùng protocol và seed và báo điểm của phương pháp đã chọn trên tập giao. Một mask không đủ để ước lượng độ ổn định.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">selected_method</span> <span class="o">=</span> <span class="n">tables</span><span class="p">[</span><span class="s2">"validation"</span><span class="p">]</span><span class="o">.</span><span class="n">mae</span><span class="o">.</span><span class="n">idxmin</span><span class="p">()</span>
+<span class="n">test</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2022-01-01"</span><span class="p">:</span><span class="s2">"2022-12-31"</span><span class="p">,</span> <span class="s2">"Revenue"</span><span class="p">]</span><span class="o">.</span><span class="n">asfreq</span><span class="p">(</span><span class="s2">"D"</span><span class="p">)</span>
+<span class="n">test_mask</span> <span class="o">=</span> <span class="n">create_mask</span><span class="p">(</span><span class="n">test</span><span class="p">,</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">test_predictions</span> <span class="o">=</span> <span class="n">impute_methods</span><span class="p">(</span><span class="n">test</span><span class="p">,</span> <span class="n">test_mask</span><span class="p">)</span>
+<span class="n">test_scores</span> <span class="o">=</span> <span class="n">evaluate_imputations</span><span class="p">(</span><span class="n">test</span><span class="p">,</span> <span class="n">test_mask</span><span class="p">,</span> <span class="n">test_predictions</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Phuong phap chot theo MAE validation:"</span><span class="p">,</span> <span class="n">selected_method</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"So diem test bi che:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">test_mask</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">test_scores</span><span class="o">.</span><span class="n">loc</span><span class="p">[[</span><span class="n">selected_method</span><span class="p">]]</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Phuong phap chot theo MAE validation: linear
+So diem test bi che: 18
+        coverage  n_failed  n_common            mae           rmse
+method                                                            
+linear       1.0         0        18  680131.867778  824122.007463
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="do-on-dinh-tren-nhieu-mask-train-va-validation">
+<h2>Độ ổn định trên nhiều mask — train và validation<a class="headerlink" href="#do-on-dinh-tren-nhieu-mask-train-va-validation" title="Link to this heading">#</a></h2>
+<p>Cố định 10 seed từ 0 đến 9; mỗi split che MCAR 5% các điểm quan sát được. Metric mỗi seed dùng cùng tập điểm hợp lệ giữa các phương pháp. Báo cả kết quả từng seed, trung bình và độ lệch chuẩn; tập test 2022 đã được xem và không tham gia thí nghiệm này.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">stability_rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">split_name</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"train"</span><span class="p">,</span> <span class="n">train</span><span class="p">),</span> <span class="p">(</span><span class="s2">"validation"</span><span class="p">,</span> <span class="n">validation</span><span class="p">)]:</span>
+    <span class="k">for</span> <span class="n">seed</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+        <span class="n">mask</span> <span class="o">=</span> <span class="n">create_mask</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">estimates</span> <span class="o">=</span> <span class="n">impute_methods</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">mask</span><span class="p">)</span>
+            <span class="n">scores</span> <span class="o">=</span> <span class="n">evaluate_imputations</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">mask</span><span class="p">,</span> <span class="n">estimates</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+        <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Khong tinh duoc split=</span><span class="si">{</span><span class="n">split_name</span><span class="si">}</span><span class="s2">, seed=</span><span class="si">{</span><span class="n">seed</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+        <span class="n">scores</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"seed"</span><span class="p">,</span> <span class="n">seed</span><span class="p">)</span>
+        <span class="n">scores</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"split"</span><span class="p">,</span> <span class="n">split_name</span><span class="p">)</span>
+        <span class="n">stability_rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span>
+<span class="n">stability</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">stability_rows</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Ket qua tung seed:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stability</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="n">summary</span> <span class="o">=</span> <span class="n">stability</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"split"</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">])[[</span><span class="s2">"mae"</span><span class="p">,</span> <span class="s2">"rmse"</span><span class="p">,</span> <span class="s2">"coverage"</span><span class="p">,</span> <span class="s2">"n_failed"</span><span class="p">,</span> <span class="s2">"n_common"</span><span class="p">]]</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"std"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Tong hop mean/std:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">summary</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Ket qua tung seed:
+     split  seed       method  coverage  n_failed  n_common          mae         rmse
+     train     0        ffill  1.000000         0       155 1.123992e+06 1.877303e+06
+     train     0       linear  1.000000         0       155 7.687982e+05 1.249648e+06
+     train     0 polynomial_2  1.000000         0       155 9.269893e+05 1.403789e+06
+     train     0 polynomial_3  1.000000         0       155 8.498594e+05 1.277174e+06
+     train     0     spline_3  1.000000         0       155 8.864061e+05 1.352373e+06
+     train     1        ffill  1.000000         0       155 7.982336e+05 1.136123e+06
+     train     1       linear  1.000000         0       155 6.424751e+05 8.922279e+05
+     train     1 polynomial_2  1.000000         0       155 7.192818e+05 9.943135e+05
+     train     1 polynomial_3  1.000000         0       155 7.098330e+05 9.989481e+05
+     train     1     spline_3  1.000000         0       155 7.457075e+05 1.048131e+06
+     train     2        ffill  1.000000         0       155 1.121781e+06 2.014894e+06
+     train     2       linear  1.000000         0       155 7.682355e+05 1.190819e+06
+     train     2 polynomial_2  1.000000         0       155 8.868930e+05 1.456773e+06
+     train     2 polynomial_3  1.000000         0       155 8.752874e+05 1.503116e+06
+     train     2     spline_3  1.000000         0       155 8.593281e+05 1.323441e+06
+     train     3        ffill  1.000000         0       155 8.225856e+05 1.078371e+06
+     train     3       linear  1.000000         0       155 6.209356e+05 9.087476e+05
+     train     3 polynomial_2  1.000000         0       155 6.556375e+05 8.906291e+05
+     train     3 polynomial_3  1.000000         0       155 6.656443e+05 9.626975e+05
+     train     3     spline_3  1.000000         0       155 7.083657e+05 9.785218e+05
+     train     4        ffill  1.000000         0       155 9.566771e+05 1.553025e+06
+     train     4       linear  1.000000         0       155 7.628226e+05 1.150537e+06
+     train     4 polynomial_2  1.000000         0       155 8.451864e+05 1.220105e+06
+     train     4 polynomial_3  1.000000         0       155 8.121352e+05 1.205673e+06
+     train     4     spline_3  1.000000         0       155 8.286625e+05 1.214816e+06
+     train     5        ffill  1.000000         0       155 8.992795e+05 1.330219e+06
+     train     5       linear  1.000000         0       155 6.551900e+05 9.128990e+05
+     train     5 polynomial_2  1.000000         0       155 7.857554e+05 1.126225e+06
+     train     5 polynomial_3  1.000000         0       155 7.518661e+05 1.050609e+06
+     train     5     spline_3  1.000000         0       155 8.068711e+05 1.128591e+06
+     train     6        ffill  1.000000         0       155 9.193133e+05 1.323087e+06
+     train     6       linear  1.000000         0       155 6.233514e+05 8.493108e+05
+     train     6 polynomial_2  1.000000         0       155 7.440639e+05 1.001076e+06
+     train     6 polynomial_3  1.000000         0       155 6.629667e+05 8.911163e+05
+     train     6     spline_3  1.000000         0       155 7.219773e+05 9.653677e+05
+     train     7        ffill  1.000000         0       155 1.041101e+06 1.500876e+06
+     train     7       linear  1.000000         0       155 6.881857e+05 9.474539e+05
+     train     7 polynomial_2  1.000000         0       155 7.738418e+05 1.056164e+06
+     train     7 polynomial_3  1.000000         0       155 7.567364e+05 1.065552e+06
+     train     7     spline_3  1.000000         0       155 7.812744e+05 1.054644e+06
+     train     8        ffill  1.000000         0       155 9.628219e+05 1.637979e+06
+     train     8       linear  1.000000         0       155 6.893603e+05 1.014554e+06
+     train     8 polynomial_2  1.000000         0       155 8.457158e+05 1.249715e+06
+     train     8 polynomial_3  1.000000         0       155 8.392728e+05 1.270564e+06
+     train     8     spline_3  1.000000         0       155 8.002346e+05 1.146244e+06
+     train     9        ffill  1.000000         0       155 9.062765e+05 1.305905e+06
+     train     9       linear  1.000000         0       155 6.148810e+05 8.700760e+05
+     train     9 polynomial_2  1.000000         0       155 6.760604e+05 9.817680e+05
+     train     9 polynomial_3  1.000000         0       155 6.928161e+05 1.016959e+06
+     train     9     spline_3  1.000000         0       155 6.814712e+05 9.886668e+05
+validation     0        ffill  1.000000         0        18 4.720089e+05 5.880291e+05
+validation     0       linear  1.000000         0        18 3.481057e+05 4.264875e+05
+validation     0 polynomial_2  1.000000         0        18 5.461228e+05 7.849896e+05
+validation     0 polynomial_3  1.000000         0        18 4.619075e+05 6.085374e+05
+validation     0     spline_3  1.000000         0        18 4.921700e+05 6.916331e+05
+validation     1        ffill  1.000000         0        18 1.252233e+06 2.250551e+06
+validation     1       linear  1.000000         0        18 9.252873e+05 1.550315e+06
+validation     1 polynomial_2  1.000000         0        18 1.051251e+06 1.724194e+06
+validation     1 polynomial_3  1.000000         0        18 9.982915e+05 1.560504e+06
+validation     1     spline_3  1.000000         0        18 1.066207e+06 1.581561e+06
+validation     2        ffill  1.000000         0        18 6.255270e+05 9.367742e+05
+validation     2       linear  1.000000         0        18 3.902333e+05 4.821128e+05
+validation     2 polynomial_2  1.000000         0        18 5.540007e+05 8.493055e+05
+validation     2 polynomial_3  1.000000         0        18 5.568208e+05 7.247540e+05
+validation     2     spline_3  1.000000         0        18 6.328844e+05 8.681071e+05
+validation     3        ffill  1.000000         0        18 6.804164e+05 1.119294e+06
+validation     3       linear  1.000000         0        18 5.565298e+05 9.098094e+05
+validation     3 polynomial_2  1.000000         0        18 7.301445e+05 1.042303e+06
+validation     3 polynomial_3  1.000000         0        18 5.851144e+05 8.934280e+05
+validation     3     spline_3  1.000000         0        18 6.960888e+05 9.753598e+05
+validation     4        ffill  1.000000         0        18 5.013588e+05 6.547704e+05
+validation     4       linear  1.000000         0        18 4.524972e+05 5.553708e+05
+validation     4 polynomial_2  1.000000         0        18 5.647864e+05 6.868770e+05
+validation     4 polynomial_3  1.000000         0        18 5.150595e+05 5.935051e+05
+validation     4     spline_3  1.000000         0        18 5.838396e+05 6.817784e+05
+validation     5        ffill  0.944444         1        17 4.276195e+05 5.539493e+05
+validation     5       linear  0.944444         1        17 4.176410e+05 5.232997e+05
+validation     5 polynomial_2  0.944444         1        17 5.113542e+05 6.043104e+05
+validation     5 polynomial_3  0.944444         1        17 4.822499e+05 6.128932e+05
+validation     5     spline_3  0.944444         1        17 5.302028e+05 6.852172e+05
+validation     6        ffill  1.000000         0        18 9.594743e+05 1.504108e+06
+validation     6       linear  1.000000         0        18 6.497225e+05 8.334578e+05
+validation     6 polynomial_2  1.000000         0        18 7.351101e+05 1.219379e+06
+validation     6 polynomial_3  1.000000         0        18 9.006313e+05 1.697676e+06
+validation     6     spline_3  1.000000         0        18 8.814268e+05 1.205861e+06
+validation     7        ffill  1.000000         0        18 4.861509e+05 6.086777e+05
+validation     7       linear  1.000000         0        18 5.406902e+05 6.512962e+05
+validation     7 polynomial_2  1.000000         0        18 5.720605e+05 6.514611e+05
+validation     7 polynomial_3  1.000000         0        18 6.239980e+05 7.403158e+05
+validation     7     spline_3  1.000000         0        18 6.521236e+05 7.849872e+05
+validation     8        ffill  1.000000         0        18 6.229272e+05 8.432059e+05
+validation     8       linear  1.000000         0        18 5.481108e+05 7.385088e+05
+validation     8 polynomial_2  1.000000         0        18 5.353905e+05 7.385004e+05
+validation     8 polynomial_3  1.000000         0        18 5.153395e+05 6.701215e+05
+validation     8     spline_3  1.000000         0        18 5.489619e+05 7.135276e+05
+validation     9        ffill  1.000000         0        18 7.044202e+05 1.015936e+06
+validation     9       linear  1.000000         0        18 4.785760e+05 6.806286e+05
+validation     9 polynomial_2  1.000000         0        18 5.273702e+05 7.322260e+05
+validation     9 polynomial_3  1.000000         0        18 4.364557e+05 6.277999e+05
+validation     9     spline_3  1.000000         0        18 4.427665e+05 6.140532e+05
+
+Tong hop mean/std:
+                                   mae                         rmse                 coverage           n_failed           n_common          
+                                  mean            std          mean            std      mean       std     mean       std     mean       std
+split      method                                                                                                                           
+train      ffill         955206.188548  111909.107930  1.475778e+06  303942.749848  1.000000  0.000000      0.0  0.000000    155.0  0.000000
+           linear        683423.542514   62830.829949  9.986273e+05  145856.603556  1.000000  0.000000      0.0  0.000000    155.0  0.000000
+           polynomial_2  785942.530936   89793.157636  1.138056e+06  189535.138847  1.000000  0.000000      0.0  0.000000    155.0  0.000000
+           polynomial_3  761641.749658   78716.706895  1.124241e+06  186038.704612  1.000000  0.000000      0.0  0.000000    155.0  0.000000
+           spline_3      782029.867084   67046.563839  1.120080e+06  139741.872044  1.000000  0.000000      0.0  0.000000    155.0  0.000000
+validation ffill         673213.614049  255682.816258  1.007530e+06  527204.461369  0.994444  0.017568      0.1  0.316228     17.9  0.316228
+           linear        530739.381529  165200.928764  7.351287e+05  325095.118111  0.994444  0.017568      0.1  0.316228     17.9  0.316228
+           polynomial_2  632759.091387  167476.396779  9.033546e+05  344172.060484  0.994444  0.017568      0.1  0.316228     17.9  0.316228
+           polynomial_3  607586.810368  190077.536461  8.729535e+05  409572.591212  0.994444  0.017568      0.1  0.316228     17.9  0.316228
+           spline_3      652667.134596  190301.029559  8.802086e+05  303276.675419  0.994444  0.017568      0.1  0.316228     17.9  0.316228
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Diễn giải:</strong> kết quả đo độ nhạy với vị trí che trên các phần train/validation, không chứng minh chất lượng trên missing tự nhiên. Khác biệt thứ hạng MAE và RMSE cần được báo cáo; không dùng test 2022 đã xem để chọn lại phương pháp.</p>
+</section>
+<section id="ljungbox-nhieu-doan-lien-tiep-tren-train">
+<h2>Ljung–Box: nhiều đoạn liên tiếp trên train<a class="headerlink" href="#ljungbox-nhieu-doan-lien-tiep-tren-train" title="Link to this heading">#</a></h2>
+<p>Với mỗi seed 0–9, chọn một điểm bắt đầu trong train, chừa 30 ngày ở hai biên và che 30 ngày liên tiếp; các đoạn có thể chồng lấp. Dùng lag 5 để minh họa, in từng kết quả và median/range p-value theo phương pháp. Tỷ lệ p &lt; 0,05 là thống kê mô tả, không phải tỷ lệ kết luận độc lập vì các đoạn có thể chồng lấp và phần dư phụ thuộc phương pháp nội suy.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">block_checks</span><span class="o">=</span><span class="p">[]</span>
+<span class="k">for</span> <span class="n">seed</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+    <span class="n">start</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span><span class="nb">len</span><span class="p">(</span><span class="n">train</span><span class="p">)</span><span class="o">-</span><span class="mi">60</span><span class="p">))</span>
+    <span class="n">block_mask</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span><span class="n">index</span><span class="o">=</span><span class="n">train</span><span class="o">.</span><span class="n">index</span><span class="p">);</span> <span class="n">block_mask</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">start</span><span class="o">+</span><span class="mi">30</span><span class="p">]</span><span class="o">=</span><span class="kc">True</span>
+    <span class="n">block_estimates</span><span class="o">=</span><span class="n">impute_methods</span><span class="p">(</span><span class="n">train</span><span class="p">,</span><span class="n">block_mask</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span><span class="n">pred</span> <span class="ow">in</span> <span class="n">block_estimates</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">errors</span><span class="o">=</span><span class="p">(</span><span class="n">pred</span><span class="p">[</span><span class="n">block_mask</span><span class="p">]</span><span class="o">-</span><span class="n">train</span><span class="p">[</span><span class="n">block_mask</span><span class="p">])</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+        <span class="n">good</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">errors</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">errors</span><span class="p">)</span><span class="o">&gt;</span><span class="mi">0</span>
+        <span class="n">p</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">acorr_ljungbox</span><span class="p">(</span><span class="n">errors</span><span class="p">,</span><span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span><span class="n">return_df</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">lb_pvalue</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="n">good</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="n">block_checks</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"seed"</span><span class="p">:</span><span class="n">seed</span><span class="p">,</span><span class="s2">"method"</span><span class="p">:</span><span class="n">name</span><span class="p">,</span><span class="s2">"start"</span><span class="p">:</span><span class="nb">str</span><span class="p">(</span><span class="n">train</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">start</span><span class="p">]</span><span class="o">.</span><span class="n">date</span><span class="p">()),</span><span class="s2">"n"</span><span class="p">:</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">errors</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span><span class="s2">"p_lag5"</span><span class="p">:</span><span class="n">p</span><span class="p">})</span>
+<span class="n">block_stability</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">block_checks</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">block_stability</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Median/min/max p-value:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">block_stability</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"method"</span><span class="p">)</span><span class="o">.</span><span class="n">p_lag5</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">"count"</span><span class="p">,</span><span class="s2">"median"</span><span class="p">,</span><span class="s2">"min"</span><span class="p">,</span><span class="s2">"max"</span><span class="p">])</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> seed       method      start  n       p_lag5
+    0        ffill 2019-08-09 30 8.316679e-05
+    0       linear 2019-08-09 30 2.402876e-05
+    0 polynomial_2 2019-08-09 30 3.909112e-08
+    0 polynomial_3 2019-08-09 30 5.493072e-07
+    0     spline_3 2019-08-09 30 4.323377e-09
+    1        ffill 2016-06-28 30 1.676269e-05
+    1       linear 2016-06-28 30 1.431563e-06
+    1 polynomial_2 2016-06-28 30 1.728542e-10
+    1 polynomial_3 2016-06-28 30 3.715537e-08
+    1     spline_3 2016-06-28 30 1.111305e-05
+    2        ffill 2019-07-01 30 2.147268e-02
+    2       linear 2019-07-01 30 8.411528e-03
+    2 polynomial_2 2019-07-01 30 1.690246e-13
+    2 polynomial_3 2019-07-01 30 1.241556e-09
+    2     spline_3 2019-07-01 30 4.455000e-21
+    3        ffill 2019-04-14 30 1.170635e-04
+    3       linear 2019-04-14 30 3.888457e-05
+    3 polynomial_2 2019-04-14 30 9.803590e-05
+    3 polynomial_3 2019-04-14 30 2.175062e-08
+    3     spline_3 2019-04-14 30 1.080473e-04
+    4        ffill 2018-07-31 30 1.840132e-03
+    4       linear 2018-07-31 30 3.703174e-04
+    4 polynomial_2 2018-07-31 30 6.080061e-07
+    4 polynomial_3 2018-07-31 30 2.000719e-07
+    4     spline_3 2018-07-31 30 5.993801e-07
+    5        ffill 2018-02-14 30 9.084878e-06
+    5       linear 2018-02-14 30 8.894439e-06
+    5 polynomial_2 2018-02-14 30 2.427249e-14
+    5 polynomial_3 2018-02-14 30 1.727146e-09
+    5     spline_3 2018-02-14 30 1.997213e-16
+    6        ffill 2016-04-04 30 1.004918e-08
+    6       linear 2016-04-04 30 5.013827e-13
+    6 polynomial_2 2016-04-04 30 1.259119e-05
+    6 polynomial_3 2016-04-04 30 8.963368e-09
+    6     spline_3 2016-04-04 30 5.170277e-05
+    7        ffill 2020-05-19 30 3.299836e-06
+    7       linear 2020-05-19 30 1.494667e-07
+    7 polynomial_2 2020-05-19 30 1.253924e-13
+    7 polynomial_3 2020-05-19 30 1.816254e-11
+    7     spline_3 2020-05-19 30 7.096938e-18
+    8        ffill 2018-07-11 30 1.562665e-05
+    8       linear 2018-07-11 30 2.560661e-05
+    8 polynomial_2 2018-07-11 30 4.769496e-15
+    8 polynomial_3 2018-07-11 30 2.329344e-08
+    8     spline_3 2018-07-11 30 2.282647e-11
+    9        ffill 2016-01-25 30 3.830581e-03
+    9       linear 2016-01-25 30 3.962312e-03
+    9 polynomial_2 2016-01-25 30 2.807446e-12
+    9 polynomial_3 2016-01-25 30 2.669884e-09
+    9     spline_3 2016-01-25 30 4.964903e-15
+
+Median/min/max p-value:
+              count        median           min           max
+method                                                       
+ffill            10  4.996474e-05  1.004918e-08  2.147268e-02
+linear           10  2.481768e-05  5.013827e-13  8.411528e-03
+polynomial_2     10  8.783084e-11  4.769496e-15  9.803590e-05
+polynomial_3     10  1.535700e-08  1.816254e-11  5.493072e-07
+spline_3         10  2.173102e-09  4.455000e-21  1.080473e-04
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="phuong-phap-co-sai-so-nho-nhat-theo-tung-seed">
+<h2>Phương pháp có sai số nhỏ nhất theo từng seed<a class="headerlink" href="#phuong-phap-co-sai-so-nho-nhat-theo-tung-seed" title="Link to this heading">#</a></h2>
+<p>Thứ hạng sau đây là mô tả trên train/validation. Một seed có cùng giá trị có thể có nhiều phương pháp cùng hạng; không dùng kết quả này để điều chỉnh theo test 2022.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">winners</span><span class="o">=</span><span class="p">[]</span>
+<span class="k">for</span> <span class="p">(</span><span class="n">split_name</span><span class="p">,</span> <span class="n">seed</span><span class="p">),</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">stability</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"split"</span><span class="p">,</span> <span class="s2">"seed"</span><span class="p">]):</span>
+    <span class="k">for</span> <span class="n">metric</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"mae"</span><span class="p">,</span> <span class="s2">"rmse"</span><span class="p">):</span>
+        <span class="n">lowest</span><span class="o">=</span><span class="n">group</span><span class="p">[</span><span class="n">metric</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">method</span> <span class="ow">in</span> <span class="n">group</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">group</span><span class="p">[</span><span class="n">metric</span><span class="p">],</span><span class="n">lowest</span><span class="p">,</span><span class="n">rtol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">,</span><span class="n">atol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">),</span><span class="s2">"method"</span><span class="p">]:</span>
+            <span class="n">winners</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"split"</span><span class="p">:</span><span class="n">split_name</span><span class="p">,</span><span class="s2">"seed"</span><span class="p">:</span><span class="n">seed</span><span class="p">,</span><span class="s2">"metric"</span><span class="p">:</span><span class="n">metric</span><span class="p">,</span><span class="s2">"method"</span><span class="p">:</span><span class="n">method</span><span class="p">})</span>
+<span class="n">winners</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">winners</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">winners</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"split"</span><span class="p">,</span><span class="s2">"metric"</span><span class="p">,</span><span class="s2">"method"</span><span class="p">])</span><span class="o">.</span><span class="n">size</span><span class="p">()</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">"seeds_best"</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>split       metric  method      
+train       mae     linear          10
+            rmse    linear           9
+                    polynomial_2     1
+validation  mae     ffill            1
+                    linear           7
+                    polynomial_3     2
+            rmse    ffill            1
+                    linear           6
+                    polynomial_3     2
+                    spline_3         1
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="03_time_series_preprocessing.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Khảo sát doanh thu DATATHON 2026</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="03c_decomposition_forecasting.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Phân rã, dị thường và dự báo doanh thu</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#thi-nghiem-dien-khuyet-mcar-5">Thí nghiệm điền khuyết MCAR 5%</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#co-so-cac-phuong-phap">Cơ sở các phương pháp</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ljungbox-tren-doan-che-lien-tiep">Ljung–Box trên đoạn che liên tiếp</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adf-kpss-va-phillipsperron">ADF, KPSS và Phillips–Perron</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cach-doc-ket-qua">Cách đọc kết quả</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#danh-gia-test-sau-khi-chon-theo-validation">Đánh giá test sau khi chọn theo validation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-on-dinh-tren-nhieu-mask-train-va-validation">Độ ổn định trên nhiều mask — train và validation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ljungbox-nhieu-doan-lien-tiep-tren-train">Ljung–Box: nhiều đoạn liên tiếp trên train</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phuong-phap-co-sai-so-nho-nhat-theo-tung-seed">Phương pháp có sai số nhỏ nhất theo từng seed</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Đăng
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
