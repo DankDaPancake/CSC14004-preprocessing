@@ -1,5 +1,9 @@
 title: Tiền xử lý dữ liệu — DATATHON 2026 và UIT-ViSFD
-author: Đăng
+author: Lý Huỳnh Minh Đăng (24127272)
+repository:
+  url: https://github.com/DankDaPancake/CSC14004-preprocessing
+  branch: main
+  path_to_book: book
 only_build_toc_files: true
 execute:
   execute_notebooks: force

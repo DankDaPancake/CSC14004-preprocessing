@@ -1,6 +1,8 @@
 # Đồ án cá nhân — Tiền xử lý dữ liệu
 
-Phần chuỗi thời gian khảo sát `Revenue` theo ngày của dữ liệu DATATHON 2026 mô phỏng một doanh nghiệp thương mại điện tử thời trang Việt Nam. Phần văn bản dùng [UIT-ViSFD](https://huggingface.co/datasets/visolex/ViSFD) để dự báo số sao từ nội dung đánh giá điện thoại. Tên và MSSV cần bổ sung.
+**Sinh viên:** Lý Huỳnh Minh Đăng · **MSSV:** 24127272
+
+Phần chuỗi thời gian khảo sát `Revenue` theo ngày của dữ liệu DATATHON 2026 mô phỏng một doanh nghiệp thương mại điện tử thời trang Việt Nam. Phần văn bản dùng [UIT-ViSFD](https://huggingface.co/datasets/visolex/ViSFD) để dự báo số sao từ nội dung đánh giá điện thoại.
 
 Nguồn: [DATATHON 2026](https://www.kaggle.com/competitions/datathon-2026-round-1), [đề bài](https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessing/). Dữ liệu đã giải nén trong `datathon-2026-round-1/`, không đưa dữ liệu thô vào Git. [Dataset card](docs/dataset-cards/datathon-2026-retail.md) có checksum và các điểm cần xác minh.
 
